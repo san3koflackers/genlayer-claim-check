@@ -3,7 +3,6 @@
 
 import genlayer as gl
 from genlayer.types import *
-import typing
 
 
 class ClaimCheck(gl.contract.Contract):
@@ -25,7 +24,7 @@ class ClaimCheck(gl.contract.Contract):
         if len(claim.strip()) < 8:
             raise gl.vm.UserError("Claim is too short")
 
-        def judge() -> typing.Any:
+        def judge() -> str:
             page_text = gl.nondet.web.render(url, mode="text")[:6000]
             task = (
                 "Verify one claim against one web page. "
