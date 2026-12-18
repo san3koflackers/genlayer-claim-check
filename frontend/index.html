@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClaimCheck — GenLayer Bradbury</title>
+<meta name="description" content="Register a claim, attach evidence, and let GenLayer validators resolve it with an LLM under the equivalence principle." />
+<link rel="icon" href="./logo.png" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<header>
+  <img src="./logo.png" alt="ClaimCheck logo" width="48" height="48" />
+  <div>
+    <h1>ClaimCheck</h1>
+    <p>Multi-stage claim registry on GenLayer Bradbury Testnet (chain 4221)</p>
+  </div>
+  <button id="connect">Connect wallet</button>
+</header>
+
+<p class="contract">Contract <a id="contractLink" target="_blank" rel="noreferrer"></a> · test GEN only, no real funds</p>
+<p id="wallet" class="muted">Wallet not connected. Reads work without a wallet; writes need one.</p>
+
+<section>
+  <h2>Registry stats</h2>
+  <div id="stats" class="grid">Loading from contract…</div>
+  <button id="refreshStats">Refresh</button>
+</section>
+
+<section>
+  <h2>Look up a claim</h2>
+  <form id="lookupForm">
+    <label>Claim ID <input id="lookupId" type="number" min="0" value="0" required /></label>
+    <button type="submit">Read claim</button>
+  </form>
+  <div id="claimOut" class="card muted">No claim loaded yet.</div>
+  <div id="evidenceOut"></div>
+</section>
+
+<section>
+  <h2>1 · Submit a claim</h2>
+  <form id="submitForm">
+    <label>Claim (8–500 chars)
+      <textarea id="claimText" minlength="8" maxlength="500" required placeholder="e.g. GenLayer Intelligent Contracts can fetch web data and call LLMs under validator consensus"></textarea>
+    </label>
+    <button type="submit">Submit claim</button>
+  </form>
+</section>
+
+<section>
+  <h2>2 · Add evidence</h2>
+  <form id="evidenceForm">
+    <label>Claim ID <input id="evidenceClaimId" type="number" min="0" required /></label>
+    <label>Source URL <input id="evidenceUrl" type="url" maxlength="500" required placeholder="https://…" /></label>
+    <label>Note (max 300 chars) <input id="evidenceNote" maxlength="300" placeholder="Why this source matters" /></label>
+    <button type="submit">Add evidence</button>
+  </form>
+</section>
+
+<section>
+  <h2>3 · Resolve / appeal</h2>
+  <form id="resolveForm">
+    <label>Claim ID <input id="resolveClaimId" type="number" min="0" required /></label>
+    <button type="submit">Resolve claim</button>
+  </form>
+  <form id="appealForm">
+    <label>Claim ID <input id="appealClaimId" type="number" min="0" required /></label>
+    <label>Appeal reason (8–300 chars, submitter only) <input id="appealReason" minlength="8" maxlength="300" required /></label>
+    <button type="submit">Appeal</button>
+  </form>
+  <p class="muted">Resolution fetches up to 3 evidence pages and asks an LLM for SUPPORTED / CONTRADICTED / UNCLEAR plus confidence, checked by validators under the equivalence principle.</p>
+</section>
+
+<section>
+  <h2>Transaction status</h2>
+  <div id="txOut" class="card muted">No transaction sent from this page yet.</div>
+</section>
+
+<footer>
+  <p>Open source: <a href="https://github.com/san3koflackers/genlayer-claim-check" target="_blank" rel="noreferrer">github.com/san3koflackers/genlayer-claim-check</a></p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
