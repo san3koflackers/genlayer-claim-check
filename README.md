@@ -35,3 +35,14 @@ v3 (explicit storage import fix, logic unchanged):
   add_evidence 0x27bba711ae368f115fefa72c3e4db4fcc53d24894b3bf40de7f647947d347ef2,
   resolve_claim 0x20599d3cb0b0d2f48f82b8a3043c59130afc977ff611e064610097b2e0c83f68
   (all ACCEPTED / MAJORITY_AGREE)
+
+## Frontend
+
+Live app: https://san3koflackers.github.io/genlayer-claim-check/
+
+The static frontend in `frontend/` (built output in `docs/`, served by GitHub
+Pages) connects an EVM wallet to GenLayer Bradbury (4221) via genlayer-js,
+reads registry stats/claims/evidence from the v3 contract
+0x26A9710bd0154d08D5d14003622436396B6AC631, and sends submit_claim,
+add_evidence, resolve_claim, and appeal_claim transactions with live status
+polling and explorer links. Run locally: `cd frontend && npm install && npx vite`.
