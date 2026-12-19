@@ -46,3 +46,9 @@ reads registry stats/claims/evidence from the v3 contract
 0x26A9710bd0154d08D5d14003622436396B6AC631, and sends submit_claim,
 add_evidence, resolve_claim, and appeal_claim transactions with live status
 polling and explorer links. Run locally: `cd frontend && npm install && npx vite`.
+
+## Steward pipe-URL proof (2026-12-19)
+
+Claim #1 was submitted on Bradbury contract `0x26A9710bd0154d08D5d14003622436396B6AC631`.
+Its first evidence source is `https://en.wikipedia.org/w/api.php?action=query&titles=Ethereum|Bitcoin&prop=extracts&explaintext=1&format=json`, with a literal pipe in the query.
+Submit tx `0x61206fd2ae451ae59eefa529ab361872d28134b7ee3630c409101b32a3777a51`, evidence tx `0x7b037ed12e22e8acc5d863afa4d0204bf6aa20b84cd493c679dfe7fe78554324`, resolve tx `0x7a99784f3d86e02d65d498ac54d64ab19ec4c2e1cf5429ab83f4fed52f7ef067` (ACCEPTED, MAJORITY_AGREE).
